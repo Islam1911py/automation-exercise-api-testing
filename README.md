@@ -57,7 +57,7 @@ The project focuses on testing REST API functionality, validating requests and r
 - Validated HTTP status codes and JSON response codes separately.
 - Inspected response bodies and returned data.
 - Performed positive, negative, and exploratory testing.
-- Used Postman Collection Runner to execute requests and JavaScript assertions.
+- Used Postman Collection Runner to execute the API requests and review execution results.
 - Recorded actual results and documented findings with supporting screenshots.
 
 ## Execution Results
@@ -90,7 +90,7 @@ Excel workbook containing:
 - Traceability Information
 
 ### Postman
-Postman Collection containing API requests and selected JavaScript test assertions.
+Postman Collection containing the API requests used for the test scenarios.
 
 ### Evidence
 Screenshots supporting the documented API test execution and findings.
@@ -101,7 +101,7 @@ Screenshots supporting the documented API test execution and findings.
 automation-exercise-api-testing/
 │
 ├── Documentation/
-│
+│   └── Manual_Exercise_API_Testing.xlsx
 ├── Evidence/
 │   ├── Empty_Email_Response.png
 │   ├── Invalid_Email_Format.png
@@ -109,6 +109,7 @@ automation-exercise-api-testing/
 │   └── Runner_Failed_Assertions.png
 │
 ├── Postman/
+│   └── Automation_Exercise.json
 │
 └── README.md
 ```
