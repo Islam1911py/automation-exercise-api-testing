@@ -1,0 +1,923 @@
+{
+  "info": {
+    "name": "Automation Exercise API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "TC-001 Get all products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://automationexercise.com/api/productsList"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "const body = JSON.parse(pm.response.text());",
+              "pm.test('responseCode is 200', () => pm.expect(body.responseCode).to.eql(200));",
+              "pm.test('products not empty', () => pm.expect(body.products).to.be.an('array').that.is.not.empty);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-002 POST on products list",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "https://automationexercise.com/api/productsList"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "const body = JSON.parse(pm.response.text());",
+              "pm.test('responseCode is 405', () => pm.expect(body.responseCode).to.eql(405));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-005 Search product",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "https://automationexercise.com/api/searchProduct",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "search_product",
+              "value": "top",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "const body = JSON.parse(pm.response.text());",
+              "pm.test('responseCode is 200', () => pm.expect(body.responseCode).to.eql(200));",
+              "pm.test('products returned', () => pm.expect(body.products).to.be.an('array').that.is.not.empty);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-006 Search without parameter",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "https://automationexercise.com/api/searchProduct",
+        "body": {
+          "mode": "formdata",
+          "formdata": []
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "const body = JSON.parse(pm.response.text());",
+              "pm.test('responseCode is 400', () => pm.expect(body.responseCode).to.eql(400));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-010 Invalid login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "https://automationexercise.com/api/verifyLogin",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "nouser_{{stamp}}@example.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "wrong",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "const body = JSON.parse(pm.response.text());",
+              "pm.test('responseCode is 404', () => pm.expect(body.responseCode).to.eql(404));",
+              "pm.test('message', () => pm.expect(body.message).to.include('User not found!'));"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('stamp', Date.now());",
+              "pm.collectionVariables.set('email', `qa_${Date.now()}@example.com`);",
+              "pm.collectionVariables.set('badEmail', `invalid email ${Date.now()}`);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-021 Invalid email format",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "https://automationexercise.com/api/createAccount",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "QA API Tester",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "{{badEmail}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text"
+            },
+            {
+              "key": "title",
+              "value": "Mr",
+              "type": "text"
+            },
+            {
+              "key": "birth_date",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "birth_month",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "birth_year",
+              "value": "1996",
+              "type": "text"
+            },
+            {
+              "key": "firstname",
+              "value": "QA",
+              "type": "text"
+            },
+            {
+              "key": "lastname",
+              "value": "Tester",
+              "type": "text"
+            },
+            {
+              "key": "company",
+              "value": "QA Practice",
+              "type": "text"
+            },
+            {
+              "key": "address1",
+              "value": "1 Test Street",
+              "type": "text"
+            },
+            {
+              "key": "address2",
+              "value": "Test District",
+              "type": "text"
+            },
+            {
+              "key": "country",
+              "value": "United States",
+              "type": "text"
+            },
+            {
+              "key": "zipcode",
+              "value": "12345",
+              "type": "text"
+            },
+            {
+              "key": "state",
+              "value": "Test State",
+              "type": "text"
+            },
+            {
+              "key": "city",
+              "value": "Test City",
+              "type": "text"
+            },
+            {
+              "key": "mobile_number",
+              "value": "1234567890",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "const body = JSON.parse(pm.response.text());",
+              "pm.test('responseCode is 400', () => pm.expect(body.responseCode).to.eql(400));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cleanup invalid account",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "https://automationexercise.com/api/deleteAccount",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "{{badEmail}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// cleanup only, no assertions"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-022 Missing name parameter",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "https://automationexercise.com/api/createAccount",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "{{email}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text"
+            },
+            {
+              "key": "title",
+              "value": "Mr",
+              "type": "text"
+            },
+            {
+              "key": "birth_date",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "birth_month",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "birth_year",
+              "value": "1996",
+              "type": "text"
+            },
+            {
+              "key": "firstname",
+              "value": "QA",
+              "type": "text"
+            },
+            {
+              "key": "lastname",
+              "value": "Tester",
+              "type": "text"
+            },
+            {
+              "key": "company",
+              "value": "QA Practice",
+              "type": "text"
+            },
+            {
+              "key": "address1",
+              "value": "1 Test Street",
+              "type": "text"
+            },
+            {
+              "key": "address2",
+              "value": "Test District",
+              "type": "text"
+            },
+            {
+              "key": "country",
+              "value": "United States",
+              "type": "text"
+            },
+            {
+              "key": "zipcode",
+              "value": "12345",
+              "type": "text"
+            },
+            {
+              "key": "state",
+              "value": "Test State",
+              "type": "text"
+            },
+            {
+              "key": "city",
+              "value": "Test City",
+              "type": "text"
+            },
+            {
+              "key": "mobile_number",
+              "value": "1234567890",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "const body = JSON.parse(pm.response.text());",
+              "pm.test('responseCode is 400', () => pm.expect(body.responseCode).to.eql(400));",
+              "pm.test('message', () => pm.expect(body.message).to.include('name parameter is missing'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-012 Create account",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "https://automationexercise.com/api/createAccount",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "QA API Tester",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "{{email}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text"
+            },
+            {
+              "key": "title",
+              "value": "Mr",
+              "type": "text"
+            },
+            {
+              "key": "birth_date",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "birth_month",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "birth_year",
+              "value": "1996",
+              "type": "text"
+            },
+            {
+              "key": "firstname",
+              "value": "QA",
+              "type": "text"
+            },
+            {
+              "key": "lastname",
+              "value": "Tester",
+              "type": "text"
+            },
+            {
+              "key": "company",
+              "value": "QA Practice",
+              "type": "text"
+            },
+            {
+              "key": "address1",
+              "value": "1 Test Street",
+              "type": "text"
+            },
+            {
+              "key": "address2",
+              "value": "Test District",
+              "type": "text"
+            },
+            {
+              "key": "country",
+              "value": "United States",
+              "type": "text"
+            },
+            {
+              "key": "zipcode",
+              "value": "12345",
+              "type": "text"
+            },
+            {
+              "key": "state",
+              "value": "Test State",
+              "type": "text"
+            },
+            {
+              "key": "city",
+              "value": "Test City",
+              "type": "text"
+            },
+            {
+              "key": "mobile_number",
+              "value": "1234567890",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "const body = JSON.parse(pm.response.text());",
+              "pm.test('responseCode is 201', () => pm.expect(body.responseCode).to.eql(201));",
+              "pm.test('message', () => pm.expect(body.message).to.include('User created!'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-013 Duplicate email",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "https://automationexercise.com/api/createAccount",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "QA API Tester",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "{{email}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text"
+            },
+            {
+              "key": "title",
+              "value": "Mr",
+              "type": "text"
+            },
+            {
+              "key": "birth_date",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "birth_month",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "birth_year",
+              "value": "1996",
+              "type": "text"
+            },
+            {
+              "key": "firstname",
+              "value": "QA",
+              "type": "text"
+            },
+            {
+              "key": "lastname",
+              "value": "Tester",
+              "type": "text"
+            },
+            {
+              "key": "company",
+              "value": "QA Practice",
+              "type": "text"
+            },
+            {
+              "key": "address1",
+              "value": "1 Test Street",
+              "type": "text"
+            },
+            {
+              "key": "address2",
+              "value": "Test District",
+              "type": "text"
+            },
+            {
+              "key": "country",
+              "value": "United States",
+              "type": "text"
+            },
+            {
+              "key": "zipcode",
+              "value": "12345",
+              "type": "text"
+            },
+            {
+              "key": "state",
+              "value": "Test State",
+              "type": "text"
+            },
+            {
+              "key": "city",
+              "value": "Test City",
+              "type": "text"
+            },
+            {
+              "key": "mobile_number",
+              "value": "1234567890",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "const body = JSON.parse(pm.response.text());",
+              "pm.test('responseCode is 400', () => pm.expect(body.responseCode).to.eql(400));",
+              "pm.test('message', () => pm.expect(body.message).to.include('Email already exists!'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-008 Valid login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "https://automationexercise.com/api/verifyLogin",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "{{email}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "const body = JSON.parse(pm.response.text());",
+              "pm.test('responseCode is 200', () => pm.expect(body.responseCode).to.eql(200));",
+              "pm.test('message', () => pm.expect(body.message).to.include('User exists!'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-014 Update account",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": "https://automationexercise.com/api/updateAccount",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "QA API Tester",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "{{email}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text"
+            },
+            {
+              "key": "title",
+              "value": "Mr",
+              "type": "text"
+            },
+            {
+              "key": "birth_date",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "birth_month",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "birth_year",
+              "value": "1996",
+              "type": "text"
+            },
+            {
+              "key": "firstname",
+              "value": "Edit",
+              "type": "text"
+            },
+            {
+              "key": "lastname",
+              "value": "Tester",
+              "type": "text"
+            },
+            {
+              "key": "company",
+              "value": "QA Practice",
+              "type": "text"
+            },
+            {
+              "key": "address1",
+              "value": "1 Test Street",
+              "type": "text"
+            },
+            {
+              "key": "address2",
+              "value": "Test District",
+              "type": "text"
+            },
+            {
+              "key": "country",
+              "value": "United States",
+              "type": "text"
+            },
+            {
+              "key": "zipcode",
+              "value": "12345",
+              "type": "text"
+            },
+            {
+              "key": "state",
+              "value": "Test State",
+              "type": "text"
+            },
+            {
+              "key": "city",
+              "value": "Test City",
+              "type": "text"
+            },
+            {
+              "key": "mobile_number",
+              "value": "1234567890",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "const body = JSON.parse(pm.response.text());",
+              "pm.test('responseCode is 200', () => pm.expect(body.responseCode).to.eql(200));",
+              "pm.test('message', () => pm.expect(body.message).to.include('User updated!'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-014 Verify update",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://automationexercise.com/api/getUserDetailByEmail?email={{email}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "const body = JSON.parse(pm.response.text());",
+              "pm.test('responseCode is 200', () => pm.expect(body.responseCode).to.eql(200));",
+              "pm.test('first_name saved', () => pm.expect(body.user.first_name).to.eql('Edit'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-017 Delete account",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "https://automationexercise.com/api/deleteAccount",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "{{email}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "const body = JSON.parse(pm.response.text());",
+              "pm.test('responseCode is 200', () => pm.expect(body.responseCode).to.eql(200));",
+              "pm.test('message', () => pm.expect(body.message).to.include('Account deleted!'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-017 Verify deletion",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://automationexercise.com/api/getUserDetailByEmail?email={{email}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "const body = JSON.parse(pm.response.text());",
+              "pm.test('responseCode is 404', () => pm.expect(body.responseCode).to.eql(404));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-023 Empty email value",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://automationexercise.com/api/getUserDetailByEmail?email="
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "const body = JSON.parse(pm.response.text());",
+              "pm.test('responseCode is 400', () => pm.expect(body.responseCode).to.eql(400));",
+              "pm.test('no user data returned', () => pm.expect(Boolean(body.user)).to.be.false);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-024 Missing email parameter",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://automationexercise.com/api/getUserDetailByEmail"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "const body = JSON.parse(pm.response.text());",
+              "pm.test('responseCode is 400', () => pm.expect(body.responseCode).to.eql(400));",
+              "pm.test('message', () => pm.expect(body.message).to.include('email parameter is missing'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "badEmail",
+      "value": ""
+    },
+    {
+      "key": "stamp",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": "Test@12345"
+    }
+  ]
+}
